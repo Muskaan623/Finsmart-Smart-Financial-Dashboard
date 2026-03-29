@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - FinSmart</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <h1 class="logo">FinSmart</h1>
+    <p class="tagline">Start your financial journey with AI-powered insights</p>
+
+    <div class="auth-box">
+        <h2>Create Your Account</h2>
+        <p class="subtext">Join thousands managing their finances smarter</p>
+
+        <!-- ✅ Error Message -->
+        {% if error %}
+        <div class="error-box">
+            ⚠️ {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <!-- Row 1 -->
+            <div class="row">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="row">
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm" placeholder="Confirm password" required>
+                </div>
+            </div>
+
+            <!-- Income -->
+            <div class="input-group full">
+                <label>Monthly Income (₹)</label>
+                <input type="number" name="income" placeholder="Enter income" required>
+            </div>
+
+            <!-- Goal -->
+            <div class="input-group full">
+                <label>FinancialGoal (₹)</label>
+                <input type="number" name="goal" placeholder="Enter Goal" required>
+            </div>
+            <!-- Button -->
+            <button type="submit" class="btn-primary">Create Account</button>
+
+        </form>
+
+        <p class="bottom-text">
+            Already have an account? <a href="/login">Sign in</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
